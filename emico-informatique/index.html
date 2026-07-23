@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMICO Informatique</title>
+  <meta name="description" content="EMICO Informatique - Vente, maintenance et conseils informatiques à Douala, Cameroun">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showPage('accueil')">
+        <img src="ems.png" width="60px" height="60px" alt="EMICO" />
+        <span class="logo-text">EMICO</span>
+        <span class="tagline-anim" data-i18n="tagline">Votre partenaire depuis 1991</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-page="accueil" data-i18n="nav.accueil" onclick="showPage('accueil')">Accueil</a></li>
+        <li><a href="#" class="nav-link" data-page="apropos" data-i18n="nav.apropos" onclick="showPage('apropos')">À Propos</a></li>
+        <li><a href="#" class="nav-link" data-page="boutique" data-i18n="nav.boutique" onclick="showPage('boutique')">Boutique</a></li>
+        <li><a href="#" class="nav-link" data-page="faq" data-i18n="nav.faq" onclick="showPage('faq')">FAQ</a></li>
+        <li><a href="#" class="nav-link" data-page="contact" data-i18n="nav.contact" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" aria-label="Changer de langue">FR / EN</button>
+      <a href="#" class="btn-order-now" data-i18n="nav.commander" onclick="showPage('boutique')">Commander</a>
+      <button class="cart-toggle" id="cartToggle" aria-label="Panier">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="mobile-toggle" onclick="toggleMobile()">☰</button>
+    </div>
+  </nav>
+
+  <!-- SUPPORT (bouton flottant) -->
+  <a href="#" id="supportFab" class="support-fab" title="Contacter le support">
+    <i class="fa-solid fa-headset"></i>
+  </a>
+
+  <!-- PANIER (drawer) -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> <span data-i18n="cart.title">Mon panier</span></h3>
+        <button id="cartClose" aria-label="Fermer le panier">&times;</button>
+      </div>
+      <div class="cart-body">
+        <p id="cartEmpty" class="text-muted" data-i18n="cart.empty">Votre panier est vide.</p>
+        <div id="cartItems"></div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span data-i18n="cart.total">Total</span>
+          <span id="cartTotal">0 FCFA</span>
+        </div>
+        <button id="cartOrderBtn" class="btn btn-whatsapp-full">
+          <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cart.orderBtn">Commander via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM PRODUIT (lightbox) -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- PAGE ACCUEIL -->
+  <div id="page-accueil" class="page active">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>EMICO INFORMATIQUE <span class="text-gold"><i data-i18n="hero.tagline">La Griffe des Professionnels</i></span></h1>
+        <p data-i18n="hero.subtitle">Retrouvez les meilleurs appareils aux meilleurs prix à Emico Informatique</p>
+        <a href="#" class="btn btn-primary" data-i18n="hero.cta" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Découvrir nos services</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="img-card">
+            <img src="inside.jpg" alt="Boutique EMICO">
+          </div>
+          <div>
+            <h2 data-i18n="about.title">EMICO Informatique vous invite à découvrir la variété de ses articles</h2>
+            <p class="text-muted" data-i18n="about.intro">Soigneusement sélectionnés pour répondre à vos besoins en informatique, électronique et solutions numériques. Qualité, Fiabilité et Accompagnement sont au cœur de notre engagement.</p>
+            <h3 data-i18n="about.descTitle">Description</h3>
+            <p class="text-muted" data-i18n="about.desc">Nous existons depuis 1991, notre expérience et nos services facilitent votre quotidien numérique.</p>
+            <h3 data-i18n="about.planTitle">Aperçu et Plan</h3>
+            <p class="text-muted" data-i18n="about.plan">Un plan simple et intuitif, accédez facilement à nos catégories de produits et services.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title" data-i18n="services.title">Nos Services</h2>
+        <p class="section-subtitle" data-i18n="services.subtitle">Des solutions complètes pour tous vos besoins informatiques</p>
+        <div class="grid-3">
+          <div class="service-card">
+            <div class="service-icon"><img src="sale.png"width="45px" height=" 45px" alt="" srcset=""></div>
+            <h3 data-i18n="services.vente.title">VENTE</h3>
+            <ul>
+              <li data-i18n="services.vente.li1">✓ Appareils neufs</li>
+              <li data-i18n="services.vente.li2">✓ Prix abordable</li>
+              <li data-i18n="services.vente.li3">✓ Installation et configuration incluses</li>
+              <li data-i18n="services.vente.li4">✓ Service après vente</li>
+              </ul>
+            <button class="btn btn-primary btn-full" data-i18n="services.more" onclick="showPage('contact')">Savoir plus</button>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><img src="maintain.png"width="45px" height=" 45px" alt="" srcset=""></div>
+            <h3 data-i18n="services.maint.title">MAINTENANCE</h3>
+            <ul>
+              <li data-i18n="services.maint.li1">✓ Reparation et remplacement du materiel</li>
+              <li data-i18n="services.maint.li2">✓ Diagnostic</li>
+              <li data-i18n="services.maint.li3">✓ Service en-ligne</li>
+              <li data-i18n="services.maint.li4">✓ Maintenance préventive</li>
+              
+            </ul>
+            <button class="btn btn-primary btn-full" data-i18n="services.more" onclick="showPage('contact')">Savoir plus</button>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><img src="conseil.png"width="45px" height=" 45px" alt="" srcset=""></div>
+            <h3 data-i18n="services.conseil.title">CONSEILS</h3>
+            <ul>
+              <li data-i18n="services.conseil.li1">✓ Orientation d'achat</li>
+              <li data-i18n="services.conseil.li2">✓ Conseils maintenance et utilisation</li>
+              <li data-i18n="services.conseil.li3">✓ Ouvert à vos préoccupations</li>
+              <li data-i18n="services.conseil.li4">✓ Assistance installation</li>
+                          </ul>
+            <button class="btn btn-primary btn-full" data-i18n="services.more" onclick="showPage('contact')">Savoir plus</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catégories ("Tout ce dont vous avez besoin") -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cat-header">
+          <div>
+            <p class="eyebrow" data-i18n="cat.eyebrow">NOS CATÉGORIES</p>
+            <h2 class="section-title-left" data-i18n="cat.title">Tout ce dont vous avez besoin, <span class="text-gold">au même endroit</span></h2>
+          </div>
+          <a href="#" onclick="showPage('boutique')" class="cat-viewall" data-i18n="cat.viewall">Voir tout →</a>
+        </div>
+        <div class="cat-grid">
+          <a href="#" class="cat-card cat-card-lg" onclick="goToCategory('ordinateurs')" style="background-image:url('ordi.jpg')">
+            <span class="cat-card-label" data-i18n="cat.ordinateurs">Ordinateurs & Écrans</span>
+          </a>
+          <a href="#" class="cat-card cat-card-lg" onclick="goToCategory('imprimantes')" style="background-image:url('laser.jpg')">
+            <span class="cat-card-label" data-i18n="cat.imprimantes">Imprimantes</span>
+          </a>
+          <a href="#" class="cat-card" onclick="goToCategory('logiciels et securité')" style="background-image:url('kaspersky.jpg')">
+            <span class="cat-card-label" data-i18n="cat.logiciels">Logiciels & Sécurité</span>
+          </a>
+          <a href="#" class="cat-card" onclick="goToCategory('accessoires')" style="background-image:url('multiport.jpg')">
+            <span class="cat-card-label" data-i18n="cat.accessoires">Accessoires</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pourquoi EMICO -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow text-center" data-i18n="why.eyebrow">POURQUOI EMICO</p>
+        <h2 class="section-title" data-i18n="why.title">Conçu pour votre tranquillité d'esprit</h2>
+        <p class="section-subtitle" data-i18n="why.subtitle">De la commande à la livraison, chaque étape est pensée pour vous offrir la meilleure expérience d'achat tech au Cameroun.</p>
+        <div class="why-grid">
+          <div class="why-card why-card-lg">
+            <div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3 data-i18n="why.livraison.title">Livraison sur plusieurs villes</h3>
+            <p class="text-muted" data-i18n="why.livraison.desc">Nos agents assurent le suivi de commande à Douala, Yaoundé et Bafoussam. Délais communiqués par WhatsApp au moment de la commande.</p>
+            <span class="why-badge"><span class="dot-live"></span> <span data-i18n="why.livraison.badge">Douala · Yaoundé · Bafoussam</span></span>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 data-i18n="why.auth.title">Produits authentiques</h3>
+            <p class="text-muted" data-i18n="why.auth.desc">Chaque article provient de fournisseurs officiels, avec garantie constructeur lorsqu'elle est applicable.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3 data-i18n="why.sav.title">SAV réactif</h3>
+            <p class="text-muted" data-i18n="why.sav.desc">Une question après achat ? Notre équipe répond directement par WhatsApp ou téléphone.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <h3 data-i18n="why.pay.title">Paiement flexible</h3>
+            <p class="text-muted" data-i18n="why.pay.desc">Commande confirmée par WhatsApp, paiement par Mobile Money ou à la livraison selon l'article.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Nos Produits</h2>
+        <p class="section-subtitle">Un aperçu de nos articles soigneusement sélectionnés</p>
+  
+        <div class="carousel-wrapper">
+  <!-- Boutons de navigation -->
+  <button class="nav-btn left-btn" onclick="scrollCarousel(-1)">&#10094;</button>
+  <button class="nav-btn right-btn" onclick="scrollCarousel(1)">&#10095;</button>
+
+  <!-- Conteneur de défilement -->
+  <div class="scroll-container" id="carousel">
+    <!-- Les produits vedettes sont injectés dynamiquement par script.js depuis products.json -->
+
+    <!-- Lien Voir plus à la fin -->
+    <a href="#" onclick="showPage('boutique')" class="view-more-card">
+      <span>Voir plus</span>
+      <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="team.title">Notre Équipe</h2>
+        <p class="section-subtitle" data-i18n="team.subtitle">Un personnel chaleureux prêt à répondre à toutes vos préoccupations</p>
+        <div class="grid-4">
+          <div class="team-card">
+            <img src="depanne.jfif" alt="Technicien">
+            <h4 data-i18n="team.expert">Expert Vente & Maintenance</h4>
+            <p class="text-muted" data-i18n="team.technician">Technician</p>
+          </div>
+          <div class="team-card">
+            <img src="RH.jfif" alt="RH">
+            <h4 data-i18n="team.rh">Resources Humaines</h4>
+            <p class="text-muted" data-i18n="team.rhRole">RH Manager</p>
+          </div>
+          <div class="team-card">
+            <img src="compta.jfif" alt="Comptable">
+            <h4 data-i18n="team.compta">Comptable</h4>
+            <p class="text-muted" data-i18n="team.comptaRole">Finance</p>
+          </div>
+          <div class="team-card">
+            <img src="ceo.png" alt="Directeur">
+            <h4 data-i18n="team.dir">Directeur</h4>
+            <p class="text-muted" data-i18n="team.dirRole">Direction</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="testi.title">Témoignages Clients</h2>
+        <p class="section-subtitle" data-i18n="testi.subtitle">Voici les témoignages de certains clients</p>
+        <div class="grid-2">
+          <div class="testimonial-card">
+            <p class="testimonial-text" data-i18n="testi.chris">"J'ai vraiment apprécié la qualité du service. Ils ont su m'orienter sur la qualité appropriée. Ils sont vraiment très accueillants."</p>
+            <div class="testimonial-author">
+              <img src="hero-bg.jpg" alt="Chris">
+              <div><strong>Esther Ndong</strong><br><span class="text-muted" data-i18n="testi.chrisRole">Étudiante</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text" data-i18n="testi.will">"Mon imprimante était comme neuve après leur intervention. J'apprécie leur professionnalisme."</p>
+            <div class="testimonial-author">
+              <img src="hero-bg.jpg" alt="Will">
+              <div><strong>Will Keute</strong><br><span class="text-muted" data-i18n="testi.willRole">Secrétaire</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="grid-4">
+          <div class="stat"><div class="stat-icon"><img src="client.png" alt="" srcset=""></div><p class="stat-value">+20k</p><p class="stat-label" data-i18n="stats.clients">CLIENTÈLE</p></div>
+          <div class="stat"><div class="stat-icon"><img src="expert.png" alt="" srcset=""></div><p class="stat-value">+25</p><p class="stat-label" data-i18n="stats.experts">EXPERTS</p></div>
+          <div class="stat"><div class="stat-icon"><img src="experience.png" alt="" srcset=""></div><p class="stat-value" data-i18n="stats.expYears">+35 ans</p><p class="stat-label" data-i18n="stats.exp">EXPÉRIENCE</p></div>
+          <div class="stat"><div class="stat-icon"><img src="partenaire.jfif" alt="" srcset=""></div><p class="stat-value">+10</p><p class="stat-label" data-i18n="stats.partners">PARTENAIRES</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+      <div class="container text-center">
+        <h2 class="section-title" data-i18n="qa.title">Des Questions?</h2>
+        <p class="section-subtitle" data-i18n="qa.subtitle">Consultez notre FAQ ou contactez-nous directement</p>
+        <div class="grid-3 contact-info">
+          <div><div class="contact-icon">📞</div><p><strong data-i18n="qa.phone">Téléphone</strong></p><p class="text-muted">(+237) 233 43 89 84</p></div>
+          <div><div class="contact-icon">✉️</div><p><strong data-i18n="qa.email">Email</strong></p><p class="text-muted">emicoinfo@yahoo.fr</p></div>
+          <div><div class="contact-icon">📍</div><p><strong data-i18n="qa.address">Adresse</strong></p><p class="text-muted">Carrefour Dalip, 
+            Boulevard du President Ahmadou Ahidjo, Douala, Cameroun</p></div>
+        </div>
+         <!--<a href="mailto:emicoinfo@yahoo.fr" class="btn btn-primary"></a>-->
+        <div class="qa-btns">
+          <a href="#" onclick="showPage('faq')" class="btn btn-outline" data-i18n="qa.faqBtn">Voir la FAQ</a>
+          <a href="#" onclick="showPage('contact')" class="btn btn-primary" data-i18n="qa.contactBtn">Nous Contacter</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE À PROPOS -->
+  <div id="page-apropos" class="page">
+    <section class="page-hero">
+      <h1 data-i18n="apropos.h1">À Propos de EMICO</h1>
+      <p data-i18n="apropos.sub">Découvrez notre histoire et nos valeurs</p>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h2 data-i18n="apropos.histTitle">Notre Histoire</h2>
+            <p class="text-muted" data-i18n="apropos.hist">Fondée en 1991 à Douala, EMICO Informatique est devenue une référence dans le domaine de l'informatique au Cameroun. Plus de 30 ans d'expérience au service de nos clients.</p>
+            <h3 data-i18n="apropos.missionTitle">Notre Mission</h3>
+            <p class="text-muted" data-i18n="apropos.mission">Rendre la technologie accessible à tous en offrant des produits de qualité, des services de maintenance fiables et des conseils personnalisés.</p>
+          </div>
+          <div class="img-card">
+            <img src="inside2.jpg" alt="EMICO">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="apropos.valuesTitle">Nos Valeurs</h2>
+        <div class="grid-3">
+          <div class="value-card"><h3><img src="qlte.png" alt="" srcset=""> <span data-i18n="apropos.v1title">Qualité</span></h3><p class="text-muted" data-i18n="apropos.v1desc">Des produits soigneusement sélectionnés pour garantir fiabilité et performance.</p></div>
+          <div class="value-card"><h3><img src="proximite.png" alt="" srcset=""> <span data-i18n="apropos.v2title">Proximité</span></h3><p class="text-muted" data-i18n="apropos.v2desc">Un accueil chaleureux et un accompagnement personnalisé pour chaque client.</p></div>
+          <div class="value-card"><h3>💡<img src="innovation.png" alt="" srcset=""> <span data-i18n="apropos.v3title">Innovation</span></h3><p class="text-muted" data-i18n="apropos.v3desc">Toujours à la pointe de la technologie pour vous offrir le meilleur.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE BOUTIQUE -->
+  <div id="page-boutique" class="page">
+    <section class="page-hero">
+      <h1 data-i18n="boutique.h1">Notre Boutique</h1>
+      <p data-i18n="boutique.sub">Découvrez nos produits informatiques</p>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter.all" onclick="filterProducts('all', this)">Tous</button>
+          <button class="filter-btn" data-filter="ordinateurs" data-i18n="cat.ordinateurs" onclick="filterProducts('ordinateurs', this)">Ordinateurs</button>
+          <button class="filter-btn" data-filter="imprimantes" data-i18n="cat.imprimantes" onclick="filterProducts('imprimantes', this)">Imprimantes</button>
+          <button class="filter-btn" data-filter="logiciels et securité" data-i18n="cat.logiciels" onclick="filterProducts('logiciels et securité', this)">Logiciels et Sécurité</button>
+          <button class="filter-btn" data-filter="accessoires" data-i18n="cat.accessoires" onclick="filterProducts('accessoires', this)">Accessoires</button>
+        </div>
+        <div class="grid-3" id="productsGrid">
+          <!-- Les produits sont injectés dynamiquement par script.js depuis products.json -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE FAQ -->
+  <div id="page-faq" class="page">
+    <section class="page-hero">
+      <h1 data-i18n="faq.h1">Questions Fréquentes</h1>
+      <p data-i18n="faq.sub">Centre d'aide EMICO Informatique</p>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-side">
+            <p class="eyebrow" data-i18n="faq.eyebrow">CENTRE D'AIDE</p>
+            <h2 data-i18n="faq.title">Questions Fréquentes</h2>
+            <p class="text-muted" data-i18n="faq.intro">Tout ce que vous devez savoir sur EMICO Informatique. Vous ne trouvez pas votre réponse ? Notre équipe est disponible du lundi au samedi.</p>
+            <div class="faq-help-card">
+              <div class="faq-help-icon"><i class="fa-solid fa-comments"></i></div>
+              <div>
+                <p class="faq-help-title" data-i18n="faq.helpTitle">Encore des questions ?</p>
+                <p class="text-muted faq-help-sub" data-i18n="faq.helpSub">Disponible du lundi au samedi, 8h-18h (appels : 17h-20h en semaine)</p>
+              </div>
+            </div>
+            <a href="#" id="faqSupportBtn" class="btn btn-primary btn-full" data-i18n="faq.contactSupport">Contacter le support</a>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question">
+                <span data-i18n="faq.q1">Comment se passe la livraison à Douala, Yaoundé et Bafoussam ?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer"><p data-i18n="faq.a1">Après confirmation de votre commande par WhatsApp, un agent local vous contacte pour organiser la remise ou la livraison. Les délais varient selon la ville et sont communiqués au moment de la commande.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span data-i18n="faq.q2">Comment puis-je payer mes commandes ?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer"><p data-i18n="faq.a2">Aujourd'hui, la commande se confirme via WhatsApp et le paiement se fait par Mobile Money (MTN/Orange) ou en espèces à la remise. Le paiement par carte directement sur le site n'est pas encore disponible.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span data-i18n="faq.q3">Les produits sont-ils authentiques ?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer"><p data-i18n="faq.a3">Oui. Tous nos articles proviennent de fournisseurs officiels, avec garantie constructeur lorsqu'elle est applicable.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span data-i18n="faq.q4">Quelle est la politique de retour ?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer"><p data-i18n="faq.a4">Contactez notre SAV dans les meilleurs délais après réception si un article présente un défaut. Chaque situation est étudiée avec l'agent en charge de votre commande.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span data-i18n="faq.q5">Comment contacter le service après-vente ?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-answer"><p data-i18n="faq.a5">Par WhatsApp (le plus rapide) ou par téléphone du lundi au vendredi de 17h à 20h. Retrouvez tous les contacts par ville sur notre page Contact.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE CONTACT -->
+  <div id="page-contact" class="page">
+    <section class="page-hero">
+      <h1 data-i18n="contact.h1">Contactez-nous</h1>
+      <p data-i18n="contact.sub">Nous sommes à votre écoute</p>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h2 data-i18n="contact.formTitle">Envoyez-nous un message</h2>
+            <form class="contact-form" id="contactForm">
+              <input type="text" id="cf-name" data-i18n-placeholder="contact.name" placeholder="Votre nom" required>
+              <input type="email" id="cf-email" data-i18n-placeholder="contact.emailField" placeholder="Votre email" required>
+              <input type="text" id="cf-subject" data-i18n-placeholder="contact.subject" placeholder="Sujet">
+              <textarea id="cf-message" data-i18n-placeholder="contact.message" placeholder="Votre message" rows="5" required></textarea>
+              <button type="submit" class="btn btn-primary btn-full" data-i18n="contact.send">Envoyer</button>
+            </form>
+          </div>
+          <div>
+            <h2 data-i18n="contact.infoTitle">Informations</h2>
+            <div class="info-item"><strong data-i18n="qa.email">✉ Email</strong><p class="text-muted">emicoinfo@yahoo.fr</p></div>
+            <div class="info-item"><strong data-i18n="contact.hours">⏱ Horaires</strong><p class="text-muted" data-i18n="contact.hoursVal">Lun - Sam: 8h - 18h</p></div>
+          </div>
+        </div>
+
+        <h2 class="cities-title" data-i18n="contact.citiesTitle">Nos agents par ville</h2>
+        <div class="grid-3 cities-grid">
+          <div class="city-card">
+            <h3><i class="fa-solid fa-location-dot"></i> Douala</h3>
+            <p class="text-muted">Carrefour Dalip, Boulevard du Président Ahmadou Ahidjo</p>
+            <div class="agent-row"><span data-i18n="contact.agent1"> chef d'agence</span><a href="tel:233438984">+237 233438984</a></div>
+            <div class="agent-row"><span data-i18n="contact.agent2">Agent 2</span><a href="tel:XXXX">+237 233438984</a></div>
+          </div>
+          <div class="city-card">
+            <h3><i class="fa-solid fa-location-dot"></i> Yaoundé</h3>
+            <p class="text-muted" >Avenue Kennedy</p>
+            <div class="agent-row"><span data-i18n="contact.agent1">Chef d'agence </span><a href="tel:233438984">+237 233438984</a></div>
+            <div class="agent-row"><span data-i18n="contact.agent2">Agent 2</span><a href="tel:233438984">+237 233438984</a></div>
+          </div>
+          <div class="city-card">
+            <h3><i class="fa-solid fa-location-dot"></i> Bafoussam</h3>
+            <p class="text-muted" >Djeumoun, face college saint joseph</p>
+            <div class="agent-row"><span data-i18n="contact.agent1">chef d'agence</span><a href="tel:233438984">+237 233438984</a></div>
+            <div class="agent-row"><span data-i18n="contact.agent2">Agent 2</span><a href="tel:233438984">+237 233438984</a></div>
+          </div>
+        </div>
+
+        <div class="links">
+          <a href="XXXX" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="XXXX" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="XXXX" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:emicoinfo@yahoo.fr" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <div>
+          <div style="width: 100%; height: 450px; overflow: hidden; border: 1px solid #ccc;">
+  <iframe 
+    src="https://www.google.com/maps/d/embed?mid=1IgfCviSSfGJ9Q5iI9JRiRQS69kndsU4&ehbc=2E312F" width="640" height="480">" 
+    width="1000px" 
+    height="510" 
+    style="position: relative; top: -60px; border: none;">
+  </iframe>
+</div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <img src="ems.png" alt="" srcset="" height="100px" width="110px" border-radius="50px">
+          <h3 class="footer-logo">EMICO</h3>
+          <p class="tagline-anim tagline-footer" data-i18n="tagline">Votre partenaire depuis 1991</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.nav">Navigation</h4>
+          <ul>
+            <li><a href="#" data-i18n="nav.accueil" onclick="showPage('accueil')">Accueil</a></li>
+            <li><a href="#" data-i18n="nav.apropos" onclick="showPage('apropos')">À Propos</a></li>
+            <li><a href="#" data-i18n="nav.boutique" onclick="showPage('boutique')">Boutique</a></li>
+            <li><a href="#" data-i18n="nav.faq" onclick="showPage('faq')">FAQ</a></li>
+            <li><a href="#" data-i18n="nav.contact" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <p>📞 (+237)233 43 89 84</p>
+          <p>✉️ emicoinfo@yahoo.fr</p>
+          <p>📍 Douala, Cameroun</p>
+          <div class="links footer-social">
+            <a href="XXXX" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="XXXX" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="XXXX" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="mailto:emicoinfo@yahoo.fr" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.rights">© 2026 EMICO Informatique. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
